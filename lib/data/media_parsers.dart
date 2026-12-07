@@ -26,7 +26,7 @@ class MediaParsers {
   }
 
   static PaginatedVods parse(String body, Site site) {
-    final text = body.trim().trimLeft('\uFEFF');
+    final text = body.trim().replaceFirst('\uFEFF', '');
     if (text.isEmpty) throw Exception('站点 ${site.name} 返回空内容');
     return text.startsWith('<') ? _parseXml(text, site) : _parseJson(text, site);
   }
@@ -67,7 +67,7 @@ class MediaParsers {
       }
     }
 
-    final pageCount = asInt(root['pagecount'] ?? root['pageCount'], 1).clamp(1, 10000);
+    final pageCount = asInt(root['pagecount'] ?? root['pageCount'], 1).clamp(1, 10000).toInt();
     return PaginatedVods(list: list, pageCount: pageCount, categories: categories);
   }
 

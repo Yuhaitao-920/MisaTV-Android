@@ -71,7 +71,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final request = _request;
     final controller = _controller;
     if (request == null || controller == null || request.episodes.isEmpty) return;
-    final index = _index.clamp(0, request.episodes.length - 1);
+    final index = _index.clamp(0, request.episodes.length - 1).toInt();
     final episode = request.episodes[index];
     final repo = context.read<Repository>();
     final saved = repo.data.settings.rememberProgress
@@ -131,7 +131,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   Future<void> _seekDelta(int delta) async {
     final controller = _controller;
     if (controller == null) return;
-    final target = (_position + delta).clamp(0, _duration > 0 ? _duration : 0);
+    final target = (_position + delta).clamp(0, _duration > 0 ? _duration : 0).toInt();
     await controller.seekTo(target);
     if (mounted) setState(() => _position = target);
   }
@@ -189,7 +189,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     final settings = context.watch<Repository>().data.settings;
-    final episode = request.episodes[_index.clamp(0, request.episodes.length - 1)];
+    final episode = request.episodes[_index.clamp(0, request.episodes.length - 1).toInt()];
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -295,7 +295,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                                   overlayColor: Colors.white24,
                                 ),
                                 child: Slider(
-                                  value: _position.toDouble().clamp(0, _duration > 0 ? _duration.toDouble() : 1),
+                                  value: _position.toDouble().clamp(0, _duration > 0 ? _duration.toDouble() : 1).toDouble(),
                                   max: _duration > 0 ? _duration.toDouble() : 1,
                                   onChanged: (value) {
                                     setState(() => _position = value.toInt());

@@ -4,7 +4,7 @@ import 'models.dart';
 class ConfigParser {
   /// 解析 TVBox / CatVod 订阅，容忍 BOM、注释、多仓数组与 sites/site 两种字段。
   static List<Site> parseSubscription(String raw, {String sourceName = '订阅'}) {
-    var text = raw.trim().trimLeft('\uFEFF');
+    var text = raw.trim().replaceFirst('\uFEFF', '');
     final firstObject = text.indexOf('{');
     final firstArray = text.indexOf('[');
     final start = firstObject < 0
