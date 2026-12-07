@@ -1,0 +1,51 @@
+name: Release APK
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.2'
+          channel: stable
+          cache: true
+
+      - name: Prepare Android scaffold
+        run: |
+          cp pubspec.yaml /tmp/pubspec.yaml
+          cp -r lib /tmp/lib_backup
+          flutter create --platforms=android --org com.yuhaitao --project-name misatv_mobile --android-language kotlin .
+          cp /tmp/pubspec.yaml pubspec.yaml
+          rm -rf lib
+          cp -r /tmp/lib_backup lib
+          cp -r android_overlay/. android/
+          find android/app/src/main/kotlin -name MainActivity.kt ! -path '*/misatv/mobile/*' -delete
+          chmod +x android/gradlew
+
+      - name: Flutter pub get
+        run: flutter pub get
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK="build/app/outputs/flutter-apk/app-release.apk"
+          OUT="MisaTV-Android-${GITHUB_REF_NAME}.apk"
+          cp "$APK" "$OUT"
+          gh release create "$GITHUB_REF_NAME" "$OUT" \
+            --title "MisaTV 手机版 ${GITHUB_REF_NAME}" \
+            --notes "Flutter + Media3 ExoPlayer 1.11.1 安卓手机客户端。安装包已用调试密钥签名，可直接安装；软件不内置任何影视资源，请自行导入合法站源。"
