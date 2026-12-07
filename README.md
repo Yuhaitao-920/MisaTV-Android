@@ -1,3 +1,6 @@
+> **本仓库为 yagami-hue/MisaTV 源码的 1:1 完整复刻**（与上游 main 逐文件 SHA 校验一致）。
+> 安卓手机版安装包：[v1.1.0-1to1 Release](https://github.com/Yuhaitao-920/MisaTV-Android/releases/tag/v1.1.0-1to1)（arm64，固定签名可覆盖安装）。
+
 <div align=center>
 
 <h1>MisaTV</h1>
