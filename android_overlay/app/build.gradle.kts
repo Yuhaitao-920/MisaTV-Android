@@ -26,7 +26,6 @@ android {
         release {
             // 使用调试密钥签名，确保 CI 产物可直接安装。
             signingConfig = signingConfigs.getByName("debug")
-            isMinifyEnabled = false
         }
     }
 }
