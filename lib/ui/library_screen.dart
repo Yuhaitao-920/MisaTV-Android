@@ -73,8 +73,9 @@ class LibraryScreen extends StatelessWidget {
             }
             site ??= repo.currentSite;
             if (site == null) return;
+            final targetSite = site;
             Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => DetailScreen(vod: vod, site: site)),
+              MaterialPageRoute(builder: (_) => DetailScreen(vod: vod, site: targetSite)),
             );
           },
         );
