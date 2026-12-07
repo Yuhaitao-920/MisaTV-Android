@@ -87,6 +87,15 @@ jobs:
         # 文件放在 src/full/jniLibs，TV flavor 不会打包它们。
         run: python3 tool/prepare_android_node_runtime.py
 
+      - name: Patch MulticastLock API for SDK compatibility
+        # 上游源码用了 WifiManager.newMulticastLock()（新版 SDK 移除）。
+        # 换成功能等价的 createMulticastLock()，仅 CI 临时改，仓库源码保持 1:1。
+        shell: bash
+        run: |
+          F=android/app/src/main/kotlin/com/kniephos/kniephos/MainActivity.kt
+          sed -i 's/\.newMulticastLock(/.createMulticastLock(/g' "$F"
+          grep -n 'MulticastLock(' "$F"
+
       - name: Pre-install NDK 28.2.13676358 (retry on flaky download)
         shell: bash
         run: |
