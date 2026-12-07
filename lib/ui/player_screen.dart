@@ -25,6 +25,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   bool _controls = true;
   bool _fullscreen = false;
   Timer? _timer;
+  TapDownDetails? _doubleTapDetails;
 
   @override
   void initState() {
@@ -207,9 +208,11 @@ class _PlayerScreenState extends State<PlayerScreen> {
             child: GestureDetector(
               behavior: HitTestBehavior.translucent,
               onTap: () => setState(() => _controls = !_controls),
-              onDoubleTap: (details) {
+              onDoubleTapDown: (details) => _doubleTapDetails = details,
+              onDoubleTap: () {
                 final width = MediaQuery.sizeOf(context).width;
-                _seekDelta(details.globalPosition.dx < width / 2 ? -10000 : 10000);
+                final x = _doubleTapDetails?.globalPosition.dx ?? width / 2;
+                _seekDelta(x < width / 2 ? -10000 : 10000);
               },
             ),
           ),
