@@ -141,13 +141,6 @@ jobs:
             exit 1
           fi
 
-      - name: Pin compileSdk 35 for MulticastLock API compatibility
-        # 上游最新源码用了 WifiManager.MulticastLock（Android 16/SDK 36 移除）。
-        # 固定 compileSdk 35 保留该 API；仅改构建配置，仓库源码保持 1:1。
-        run: |
-          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/' android/app/build.gradle.kts
-          grep -n 'compileSdk' android/app/build.gradle.kts | head -3
-
       - name: Decode Android release keystore
         # 用固定 keystore 签 release APK。
         #
