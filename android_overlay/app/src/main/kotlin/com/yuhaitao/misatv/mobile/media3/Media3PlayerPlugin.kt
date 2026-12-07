@@ -5,6 +5,7 @@ import android.app.PictureInPictureParams
 import android.content.Context
 import android.os.Build
 import android.view.View
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
@@ -119,7 +120,7 @@ class Media3PlatformView(
             "isPlaying" -> result.success(player.isPlaying)
             "getPosition" -> result.success(player.currentPosition)
             "getDuration" -> result.success(
-                if (player.duration == Player.TIME_UNSET) 0L else player.duration
+                if (player.duration == C.TIME_UNSET) 0L else player.duration
             )
             "enterPip" -> {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
