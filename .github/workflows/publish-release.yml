@@ -30,8 +30,11 @@ jobs:
 
       - name: Prepare APK
         run: |
-          ls -lh apk-artifact/
-          cp apk-artifact/app-full-release.apk MisaTV-1to1-arm64.apk
+          ls -lhR apk-artifact/ | head -40
+          APK=$(find apk-artifact -name 'app-full-release.apk' -type f | head -1)
+          echo "APK path: $APK"
+          test -n "$APK" && test -f "$APK"
+          cp "$APK" MisaTV-1to1-arm64.apk
           ls -lh MisaTV-1to1-arm64.apk
           sha256sum MisaTV-1to1-arm64.apk
 
