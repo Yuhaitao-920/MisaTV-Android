@@ -90,15 +90,17 @@ jobs:
       - name: Pre-install NDK 28.2.13676358 (retry on flaky download)
         shell: bash
         run: |
+          set +e -o pipefail
           SDK="$ANDROID_HOME"
           for attempt in 1 2 3; do
             echo "NDK install attempt $attempt"
-            yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --install "ndk;28.2.13676358" 2>&1 | tail -20
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" --install "ndk;28.2.13676358" > /tmp/ndk-install.log 2>&1
+            tail -20 /tmp/ndk-install.log
             if [ -d "$SDK/ndk/28.2.13676358" ]; then
               echo "NDK installed OK"
               exit 0
             fi
-            rm -rf "$SDK/ndk/28.2.13676358" 2>/dev/null || true
+            rm -rf "$SDK/ndk/28.2.13676358" 2>/dev/null
             sleep 5
           done
           echo "::error::NDK install failed after 3 attempts"
